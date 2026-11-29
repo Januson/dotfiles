@@ -1,5 +1,8 @@
 FROM oven/bun:slim
 
+USER root
+
+# System dependencies
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     bash \
@@ -9,14 +12,16 @@ RUN apt-get update \
     ripgrep \
   && rm -rf /var/lib/apt/lists/*
 
+# Environment
+ENV HOME=/home/bun
+ENV PI_CODING_AGENT_DIR=/home/bun/.pi/agent
+
+WORKDIR /workspace
+
+# Install Pi
 RUN bun install @earendil-works/pi-coding-agent \
-  && mkdir -p /home/bun/.pi/agent /workspace \
+  && mkdir -p /home/bun/.pi/agent \
   && chown -R bun:bun /home/bun /workspace
-
-#ENV HOME=/home/bun
-#ENV PATH="/home/bun/.bun/bin:${PATH}"
-
-WORKDIR app
 
 USER bun
 
