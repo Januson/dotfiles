@@ -2,7 +2,7 @@
 FROM alpine:latest AS installer
 
 RUN apk add --no-cache curl bash tar libstdc++
-RUN curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
+RUN curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
 
 FROM alpine:latest
 
