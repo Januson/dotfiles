@@ -1,0 +1,23 @@
+FROM oven/bun:slim
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    ripgrep \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN bun install @earendil-works/pi-coding-agent \
+  && mkdir -p /home/bun/.pi/agent /workspace \
+  && chown -R bun:bun /home/bun /workspace
+
+#ENV HOME=/home/bun
+#ENV PATH="/home/bun/.bun/bin:${PATH}"
+
+WORKDIR app
+
+USER bun
+
+ENTRYPOINT ["bun", "run", "pi"]
