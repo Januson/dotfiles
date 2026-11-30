@@ -1,0 +1,109 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "notify",
+  "share": "disabled",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "agents": {
+    "talk": {
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    "plan": {
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    "build": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "permissions": [
+        { "action": "read", "resource": "~/data/Projects/AI/*", "effect": "allow" },
+        { "action": "edit", "resource": "~/data/Projects/AI/*", "effect": "allow" }
+      ]
+    },
+    "title": {
+      "model": "opencode/deepseek-v4.1-flash-free"
+    }
+  },
+  "plugin": [
+    "caveman-opencode-plugin@latest",
+    "@dietrichgebert/ponytail"
+  ],
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "*", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "deny" },
+    { "action": "glob", "resource": "*", "effect": "deny" },
+    { "action": "grep", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*", "effect": "deny" },
+    { "action": "subagent", "resource": "*", "effect": "deny" },
+    { "action": "skill", "resource": "*", "effect": "deny" },
+    { "action": "question", "resource": "*", "effect": "deny" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "deny" },
+    { "action": "generate_image", "resource": "*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "deny" },
+    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "deny" },
+    { "action": "execute", "resource": "*", "effect": "deny" }
+  ],
+  "compaction": {
+    "auto": true,
+    "buffer": 25000
+  },
+  "mcp": {
+    "io.github.upstash/context7": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_KEY}"
+      }
+    }
+  },
+  "watcher": {
+    "ignore": [".git/**", "node_modules/**", "dist/**", "build/**"]
+  },
+  "providers": {
+    "opencode-go": {
+      "models": {
+        "grok-4.7": {
+          "name": "Grok 4.7",
+          "settings": {
+            "reasoningEffort": "high"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            }
+          ],
+          "limit": { "input": 325000 }
+        }
+      }
+    }
+  },
+  "experimental": {
+    "policies": [
+      { "action": "provider.use", "resource": "*", "effect": "deny" },
+      { "action": "provider.use", "resource": "opencode", "effect": "allow" },
+      { "action": "provider.use", "resource": "opencode-go", "effect": "allow" }
+    ]
+  }
+}
