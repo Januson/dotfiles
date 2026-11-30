@@ -1,42 +1,46 @@
+FROM node:22-alpine AS build
 
-FROM oven/bun:slim
+RUN apk add --no-cache bash curl git ca-certificates
 
-USER root
+ENV HOME=/root
+ENV XDG_CONFIG_HOME=/root/.config
 
-# System dependencies
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends \
+# Install OpenCode
+RUN curl -fsSL https://opencode.ai/v2/install | bash \
+    && /root/.opencode/bin/opencode --version
+
+# Install plugins
+RUN npx -y github:JuliusBrussee/caveman -- --only opencode
+
+# Stage 2: Minimal runtime
+FROM alpine:3.22
+
+RUN apk add --no-cache \
     bash \
     ca-certificates \
-    curl \
     git \
     ripgrep \
-  && rm -rf /var/lib/apt/lists/*
-
-# Environment
-ENV HOME=/home/bun
-ENV BUN_INSTALL=/home/bun/.bun
-ENV BUN_INSTALL_GLOBAL_DIR=/home/bun/.bun/install/global
-ENV BUN_INSTALL_BIN=/home/bun/.bun/bin
-ENV PATH="/home/bun/.bun/bin:/usr/local/bin:${PATH}"
-ENV XDG_CONFIG_HOME=/home/bun/.config
-ENV XDG_DATA_HOME=/home/bun/.local/share
-ENV XDG_STATE_HOME=/home/bun/.local/state
-
-# Create directories
-RUN mkdir -p \
-    /home/bun/.config/opencode \
-    /home/bun/.local/share/opencode \
-    /home/bun/.local/state/opencode \
+    libstdc++ \
+  && adduser -D -h /home/opencode -s /bin/bash opencode \
+  && mkdir -p \
+    /home/opencode/.config/opencode \
+    /home/opencode/.local/share/opencode \
+    /home/opencode/.local/state/opencode \
     /workspace \
-  && chown -R bun:bun /home/bun /workspace
+  && chown -R opencode:opencode /home/opencode /workspace
 
-USER bun
+ENV HOME=/home/opencode
+ENV XDG_CONFIG_HOME=/home/opencode/.config
+ENV XDG_DATA_HOME=/home/opencode/.local/share
+ENV XDG_STATE_HOME=/home/opencode/.local/state
 
-# Install OpenCode 2 using Bun
-RUN bun install -g --trust @opencode/cli \
-  && opencode --version
+COPY --from=build /root/.opencode/bin/opencode /usr/local/bin/opencode
+COPY --from=build /root/.config/opencode/ /home/opencode/.config/opencode/
 
+RUN chmod +x /usr/local/bin/opencode \
+  && chown -R opencode:opencode /home/opencode
+
+USER opencode
 WORKDIR /workspace
 
 ENTRYPOINT ["opencode"]
