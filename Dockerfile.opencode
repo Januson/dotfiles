@@ -5,11 +5,9 @@ RUN apk add --no-cache bash curl git ca-certificates
 ENV HOME=/root
 ENV XDG_CONFIG_HOME=/root/.config
 
-# Install OpenCode
 RUN curl -fsSL https://opencode.ai/v2/install | bash \
     && /root/.opencode/bin/opencode --version
 
-# Install plugins
 RUN npx -y github:JuliusBrussee/caveman -- --only opencode
 
 # Stage 2: Minimal runtime
@@ -34,11 +32,14 @@ ENV XDG_CONFIG_HOME=/home/opencode/.config
 ENV XDG_DATA_HOME=/home/opencode/.local/share
 ENV XDG_STATE_HOME=/home/opencode/.local/state
 
-COPY --from=build /root/.opencode/bin/opencode /usr/local/bin/opencode
-COPY --from=build /root/.config/opencode/ /home/opencode/.config/opencode/
+COPY --from=build --chown=opencode:opencode \
+    /root/.opencode/bin/opencode /usr/local/bin/opencode
 
-RUN chmod +x /usr/local/bin/opencode \
-  && chown -R opencode:opencode /home/opencode
+COPY --from=build --chown=opencode:opencode \
+    /root/.config/opencode/ /home/opencode/.config/opencode/
+
+RUN chown -R opencode:opencode \
+    /home/opencode /workspace
 
 USER opencode
 WORKDIR /workspace
