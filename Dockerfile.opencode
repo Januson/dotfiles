@@ -1,25 +1,42 @@
-# syntax=docker/dockerfile:1
-FROM alpine:latest AS installer
 
-RUN apk add --no-cache curl bash tar libstdc++
-RUN curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+FROM oven/bun:slim
 
-FROM alpine:latest
+USER root
 
-ENV LANG=C.UTF-8
+# System dependencies
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    ripgrep \
+  && rm -rf /var/lib/apt/lists/*
 
-RUN apk add --no-cache \
-  ca-certificates \
-  git \
-  ripgrep \
-  fd \
-  libstdc++ \
-  && adduser -D -h /home/dev dev
+# Environment
+ENV HOME=/home/bun
+ENV BUN_INSTALL=/home/bun/.bun
+ENV BUN_INSTALL_GLOBAL_DIR=/home/bun/.bun/install/global
+ENV BUN_INSTALL_BIN=/home/bun/.bun/bin
+ENV PATH="/home/bun/.bun/bin:/usr/local/bin:${PATH}"
+ENV XDG_CONFIG_HOME=/home/bun/.config
+ENV XDG_DATA_HOME=/home/bun/.local/share
+ENV XDG_STATE_HOME=/home/bun/.local/state
 
-COPY --from=installer /root/.opencode/bin/opencode /usr/local/bin/opencode
+# Create directories
+RUN mkdir -p \
+    /home/bun/.config/opencode \
+    /home/bun/.local/share/opencode \
+    /home/bun/.local/state/opencode \
+    /workspace \
+  && chown -R bun:bun /home/bun /workspace
 
-WORKDIR /work
-USER dev
+USER bun
+
+# Install OpenCode 2 using Bun
+RUN bun install -g --trust @opencode/cli \
+  && opencode --version
+
+WORKDIR /workspace
 
 ENTRYPOINT ["opencode"]
-CMD []
