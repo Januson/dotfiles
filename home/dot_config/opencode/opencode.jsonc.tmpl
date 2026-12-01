@@ -30,6 +30,7 @@
     "external_directory": "ask",
     "todowrite": "allow",
     "todoread": "allow",
+    "grep": "allow",
     "codebase-memory-mcp_*": "allow",
     "io_github_upstash_context7_*": "allow",
     "read": {
@@ -163,6 +164,20 @@
     ]
   },
   "providers": {
+    "anthropic": {
+      "options": {
+        "baseURL": "{file:~/.secrets/sap-hai-url}/anthropic/v1",
+        "apiKey": "{file:~/.secrets/sap-hai-key}"
+      },
+      "models": {
+        "claude-haiku-4-5": {
+          "options": {
+            // https://github.com/anomalyco/opencode/issues/23257
+            "toolStreaming": false
+          }
+        }
+      }
+    },
     "hai-anthropic": {
       "canonical": "anthropic",
       "models": {
