@@ -63,15 +63,11 @@
       ]
     }
   },
-  "plugin": [
+  "plugins": [
     "@dietrichgebert/ponytail"
   ],
   "permissions": [
-    { "action": "*", "resource": "*", "effect": "deny" },
-    { "action": "read", "resource": "*", "effect": "allow" },
-    { "action": "glob", "resource": "*", "effect": "allow" },
-    { "action": "grep", "resource": "*", "effect": "allow" },
-    { "action": "skill", "resource": "*", "effect": "allow" }
+    { "action": "*", "resource": "*", "effect": "deny" }
   ],
   "policies": [
     {"action": "provider.use", "effect": "deny", "resource": "*"},
@@ -95,10 +91,12 @@
     { "action": "tool.use", "resource": "shell:git stash *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:shutdown*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:reboot*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.env*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.env*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" }
+    { "action": "tool.use", "resource": "*:*.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.key", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.p12", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.jks", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*credentials*", "effect": "deny" }
   ],
   "compaction": {
     "auto": true,
@@ -110,7 +108,7 @@
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
         "headers": {
-          "CONTEXT7_API_KEY": "{file:~/.secrets/context7}",
+          "CONTEXT7_API_KEY": "{file:~/.secrets/context7}"
         }
       }
     }
