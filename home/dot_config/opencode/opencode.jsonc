@@ -50,7 +50,11 @@
     { "action": "websearch", "resource": "*", "effect": "ask" },
     { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "ask" },
     { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "ask" },
-    { "action": "execute", "resource": "*", "effect": "ask" }
+    { "action": "execute", "resource": "*", "effect": "ask" },
+    { "action": "skill", "resource": "caveman", "effect": "allow" },
+    { "action": "skill", "resource": "ponytail", "effect": "allow" },
+    { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
+    { "action": "subagent", "resource": "explore", "effect": "allow" },
   ],
   "policies": [
     {"action": "provider.use", "effect": "deny", "resource": "*"},
