@@ -18,7 +18,6 @@
         { "action": "subagent", "resource": "explore", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "ask" },
         { "action": "websearch", "resource": "*", "effect": "ask" },
-        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
         { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
         { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
         { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
@@ -38,10 +37,7 @@
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "ask" },
         { "action": "websearch", "resource": "*", "effect": "ask" },
-        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
-        { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
-        { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
-        { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
+        { "action": "skill", "resource": "caveman", "effect": "allow" },
       ]
     },
     "plan": {
@@ -56,7 +52,6 @@
         { "action": "subagent", "resource": "explore", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "ask" },
         { "action": "websearch", "resource": "*", "effect": "ask" },
-        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
         { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
         { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
         { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
@@ -92,10 +87,10 @@
     { "action": "tool.use", "resource": "shell:shutdown*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:reboot*", "effect": "deny" },
     { "action": "tool.use", "resource": "*:*.env*", "effect": "deny" },
-    { "action": "tool.use", "resource": "*:*.pem", "effect": "deny" },
-    { "action": "tool.use", "resource": "*:*.key", "effect": "deny" },
-    { "action": "tool.use", "resource": "*:*.p12", "effect": "deny" },
-    { "action": "tool.use", "resource": "*:*.jks", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.pem*", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.key*", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.p12*", "effect": "deny" },
+    { "action": "tool.use", "resource": "*:*.jks*", "effect": "deny" },
     { "action": "tool.use", "resource": "*:*credentials*", "effect": "deny" }
   ],
   "compaction": {
@@ -107,6 +102,7 @@
       "io.github.upstash/context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
+        "oauth": false,
         "headers": {
           "CONTEXT7_API_KEY": "{file:~/.secrets/context7}"
         }
