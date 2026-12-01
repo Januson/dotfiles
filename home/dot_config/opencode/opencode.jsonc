@@ -5,17 +5,62 @@
   "default_agent": "build",
   "model": "hai-openai/gpt-6-luna",
   "agents": {
-    "explore": {
-      "model": "hai-openai/gpt-6-luna"
+    "build": {
+      "model": "hai-openai/gpt-6-luna",
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" },
+        { "action": "question", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "*", "effect": "ask" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "ask" },
+        { "action": "websearch", "resource": "*", "effect": "ask" },
+        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
+        { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
+        { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
+        { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
+      ]
     },
-    "title": {
-      "model": "hai-openai/gpt-6-luna"
+    "executor": {
+      "model": "hai-openai/gpt-6-luna",
+      "permissions": [
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "explore": {
+      "model": "hai-openai/gpt-6-luna",
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "ask" },
+        { "action": "websearch", "resource": "*", "effect": "ask" },
+        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
+        { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
+        { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
+        { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
+      ]
     },
     "plan": {
-      "model": "hai-openai/gpt-6.1-sol"
-    },
-    "build": {
-      "model": "hai-openai/gpt-6-luna"
+      "model": "hai-openai/gpt-6.1-sol",
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" },
+        { "action": "subagent", "resource": "executor", "effect": "allow" },
+        { "action": "subagent", "resource": "explore", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "ask" },
+        { "action": "websearch", "resource": "*", "effect": "ask" },
+        { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
+        { "action": "io_github_upstash_context7_*", "resource": "*", "effect": "ask" },
+        { "action": "opencode_list_mcp_resources", "resource": "io.github.upstash/context7", "effect": "allow" },
+        { "action": "opencode_read_mcp_resource", "resource": "io.github.upstash/context7:*", "effect": "ask" }
+      ]
     }
   },
   "plugin": [
@@ -23,59 +68,50 @@
   ],
   "permissions": [
     { "action": "*", "resource": "*", "effect": "deny" },
-    { "action": "read", "resource": "*", "effect": "deny" },
-    { "action": "edit", "resource": "*", "effect": "deny" },
-    { "action": "glob", "resource": "*", "effect": "deny" },
-    { "action": "grep", "resource": "*", "effect": "deny" },
-    { "action": "shell", "resource": "*", "effect": "deny" },
-    { "action": "subagent", "resource": "*", "effect": "deny" },
-    { "action": "skill", "resource": "*", "effect": "deny" },
-    { "action": "question", "resource": "*", "effect": "deny" },
-    { "action": "webfetch", "resource": "*", "effect": "deny" },
-    { "action": "websearch", "resource": "*", "effect": "deny" },
-    { "action": "generate_image", "resource": "*", "effect": "deny" },
-    { "action": "external_directory", "resource": "*", "effect": "deny" },
-    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "deny" },
-    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "deny" },
-    { "action": "execute", "resource": "*", "effect": "deny" },
-    { "action": "read", "resource": "~/Projects/*", "effect": "ask" },
-    { "action": "edit", "resource": "~/Projects/*", "effect": "ask" },
-    { "action": "glob", "resource": "~/Projects/*", "effect": "ask" },
-    { "action": "grep", "resource": "~/Projects/*", "effect": "ask" },
-    { "action": "shell", "resource": "~/Projects/*", "effect": "ask" },
-    { "action": "subagent", "resource": "*", "effect": "ask" },
-    { "action": "skill", "resource": "*", "effect": "ask" },
-    { "action": "question", "resource": "*", "effect": "ask" },
-    { "action": "webfetch", "resource": "*", "effect": "ask" },
-    { "action": "websearch", "resource": "*", "effect": "ask" },
-    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "ask" },
-    { "action": "opencode_read_mcp_resource", "resource": "*", "effect": "ask" },
-    { "action": "execute", "resource": "*", "effect": "ask" },
-    { "action": "skill", "resource": "caveman", "effect": "allow" },
-    { "action": "skill", "resource": "ponytail", "effect": "allow" },
-    { "action": "skill", "resource": "context7-mcp", "effect": "allow" },
-    { "action": "subagent", "resource": "explore", "effect": "allow" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "*", "effect": "allow" }
   ],
   "policies": [
     {"action": "provider.use", "effect": "deny", "resource": "*"},
-    {"action": "provider.use", "effect": "allow", "resource": "anthropic"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-anthropic"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-openai"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-google"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-litellm"},
-    {"action": "provider.use", "effect": "allow", "resource": "github-copilot"}
+    {"action": "provider.use", "effect": "allow", "resource": "github-copilot"},
+    { "action": "tool.use", "resource": "external_directory:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:rm *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:dd *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:mkfs*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:chmod *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:chown *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git add *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git clean *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git commit *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git reset *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git stash *", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:shutdown*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:reboot*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.env*", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
+    { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" }
   ],
   "compaction": {
     "auto": true,
     "buffer": 25000
   },
   "mcp": {
-    "io.github.upstash/context7": {
-      "enabled": true,
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "headers": {
-        "CONTEXT7_API_KEY": "{env:CONTEXT7_KEY}"
+    "servers": {
+      "io.github.upstash/context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "CONTEXT7_API_KEY": "{file:~/.secrets/context7}",
+        }
       }
     }
   },
