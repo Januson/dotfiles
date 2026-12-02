@@ -37,7 +37,7 @@
         { "action": "grep", "resource": "*", "effect": "allow" },
         { "action": "webfetch", "resource": "*", "effect": "ask" },
         { "action": "websearch", "resource": "*", "effect": "ask" },
-        { "action": "skill", "resource": "caveman", "effect": "allow" },
+        { "action": "skill", "resource": "caveman", "effect": "allow" }
       ]
     },
     "plan": {
@@ -70,7 +70,6 @@
     {"action": "provider.use", "effect": "allow", "resource": "hai-openai"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-google"},
     {"action": "provider.use", "effect": "allow", "resource": "hai-litellm"},
-    {"action": "provider.use", "effect": "allow", "resource": "github-copilot"},
     { "action": "tool.use", "resource": "external_directory:*", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
     { "action": "tool.use", "resource": "shell:rm *", "effect": "deny" },
@@ -113,20 +112,6 @@
     "ignore": [".git/**", "node_modules/**", "dist/**", "build/**"]
   },
   "providers": {
-    "anthropic": {
-      "settings": {
-        "baseURL": "{file:~/.secrets/sap-hai-url}/anthropic/v1",
-        "apiKey": "{file:~/.secrets/sap-hai-key}"
-      },
-      "models": {
-        "claude-haiku-4-5": {
-          "settings": {
-            // https://github.com/anomalyco/opencode/issues/23257
-            "toolStreaming": false
-          }
-        }
-      }
-    },
     "hai-anthropic": {
       "canonical": "anthropic",
       "models": {
@@ -199,7 +184,7 @@
       "name": "HAI Anthropic",
       "settings": {
         "apiKey": "{file:~/.secrets/sap-hai-key}",
-        "baseURL": "{file:~/.secrets/sap-hai-url}/openai/v1"
+        "baseURL": "{file:~/.secrets/sap-hai-url}/anthropic/v1"
       }
     },
     "hai-google": {
