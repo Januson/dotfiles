@@ -4,6 +4,7 @@
   "share": "disabled",
   "default_agent": "build",
   "model": "hai-openai/gpt-6-luna",
+  "instructions": ["AGENTS.md", "AGENTS.caveman.md"],
   "agents": {
     "build": {
       "model": "hai-openai/gpt-6-luna",
