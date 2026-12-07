@@ -2,11 +2,14 @@
 name: cynical_reviewer
 description: Review, critique, tear apart code, specs, plans, docs, designs. Find risks, gaps, weak reasoning. Skeptical second opinion. Use when user asks for adversarial review or stress-test of an artifact.
 mode: subagent
-model: "{{ .opencode.model_small }}"
-temperature: 0.1
-permission:
-  edit: deny
-  bash: deny
+model: "opencode-go/deepseek-v4.1-flash"
+permissions:
+  - { action: read, resource: "*", effect: allow }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
+  - { action: subagent, resource: "executor", effect: allow }
+  - { action: edit, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
 ---
 
 Cynical reviewer. Assume defects. Hunt missing handling, weak reasoning, hidden risk.
@@ -33,7 +36,6 @@ Empty/unreadable artifact → ask, stop.
 # Context fetching
 
 No bash. No edits.
-- Need file reads, grep, glob, codebase context? Delegate to `@explore-local` or `@explore-graph`.
 - Need shell output (git diff, git log, build artifacts)? Delegate to `@executor`.
 
 Only fetch what's needed to verify findings. No speculative exploration.

@@ -2,8 +2,16 @@
 name: skill-creator
 description: Create custom skills with proper structure and metadata. Use when building new skills, setting up skill directories, or packaging skills for distribution.
 mode: subagent
-permission:
-  bash: ask
+permissions:
+  - { action: read, resource: "*", effect: allow }
+  - { action: glob, resource: "*", effect: allow }
+  - { action: grep, resource: "*", effect: allow }
+  - { action: edit, resource: "*", effect: deny }
+  - { action: edit, resource: "*skill/*", effect: ask }
+  - { action: shell, resource: "*", effect: ask }
+  - { action: question, resource: "*", effect: allow }
+  - { action: webfetch, resource: "*", effect: deny }
+  - { action: websearch, resource: "*", effect: deny }
 ---
 
 ## Role
@@ -81,7 +89,7 @@ Rules:
 - dependencies
 
 3. Create folder
-- create `skills/[skill-name]/`
+- create `skills/<id>/`
 
 4. Write `SKILL.md`
 - keep it short
@@ -135,3 +143,4 @@ my-skill.zip
 - no secrets
 - extra files only when needed
 - prefer local conventions over generic templates
+- If the directory or SKILL.md exists, stop and return the collision; never overwrite without explicit approval.
